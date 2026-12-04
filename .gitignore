@@ -16,7 +16,7 @@ CMakeFiles/
 cmake-build-*/
 .qmake.stash
 
-# Настройки IDE (VS Code, CLion, Qt Creator)
+# Настройки IDE (VS Code, Qt Creator)
 .vscode/
 .idea/
 *.swp
