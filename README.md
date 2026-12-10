@@ -1,3 +1,6 @@
+![Qt 6](https://blog.skillfactory.ru/glossary/qt/)  ![Cmake 3.16]([https://blog.skillfactory.ru/glossary/qt/](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB:Cmake.jpg))
+![C++ 17]([https://blog.skillfactory.ru/glossary/qt/](https://www.pinterest.com/pin/776308054532487477/))  ![Qt 6](https://blog.skillfactory.ru/glossary/qt/)
+
 # Butterfly Robot Control 1.0.0-beta
 
 Кроссплатформенное десктопное приложение для управления эталонным роботом «Бабочка», мониторинга его состояния в реальном времени и сбора экспериментальных данных.
