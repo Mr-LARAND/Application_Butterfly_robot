@@ -2,7 +2,7 @@
 
 #include <QWidget>
 #include <QLabel>
-#include "communication/TelemetryData.h"
+#include "core/TelemetryData.h"
 
 class TelemetryWidget : public QWidget {
     Q_OBJECT

@@ -3,7 +3,7 @@
 #include <QObject>
 #include <QSerialPort>
 #include <QByteArray>
-#include "communication/TelemetryData.h"
+#include "core/TelemetryData.h"
 
 class SerialWorker : public QObject {
     Q_OBJECT

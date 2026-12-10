@@ -1,45 +1,57 @@
-cmake_minimum_required(VERSION 3.19 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.16)
 
-project(Butterfly_robot VERSION 1.0.0 LANGUAGES CXX)
+project(ButterflyRobot VERSION 0.1.0 LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-qt_standard_project_setup()
+# Автоматическая генерация мета-объектов Qt (сигналы, слоты, ресурсы)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC ON)
 
-qt_add_executable(Butterfly_robot
-    WIN32 MACOSX_BUNDLE
+# Поиск библиотек Qt6 и OpenCV в системе
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets SerialPort)
+find_package(OpenCV REQUIRED)
+
+set(PROJECT_HEADERS
+    include/core/TelemetryData.h
+    include/gui/MainWindow.h
+    include/gui/VisionWidget.h
+    include/gui/TelemetryWidget.h
+    include/gui/LogsWidget.h
+    include/gui/AlgorithmMenu.h
+    include/workers/CameraWorker.h
+    include/workers/SerialWorker.h
+)
+
+set(PROJECT_SOURCES
     src/main.cpp
     src/gui/MainWindow.cpp
-    include/gui/MainWindow.h
+    src/gui/VisionWidget.cpp
+    src/gui/TelemetryWidget.cpp
+    src/gui/LogsWidget.cpp
+    src/gui/AlgorithmMenu.cpp
+    src/workers/CameraWorker.cpp
+    src/workers/SerialWorker.cpp
 )
 
-# Указываем папку include для поиска заголовочных файлов (например, #include "gui/MainWindow.h")
-target_include_directories(Butterfly_robot PRIVATE
+add_executable(${PROJECT_NAME}
+    ${PROJECT_SOURCES}
+    ${PROJECT_HEADERS}
+)
+
+# Подключаем папку include/ и заголовки OpenCV
+target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${OpenCV_INCLUDE_DIRS}
 )
 
-# Указываем папку src, так как mainwindow.ui лежит именно там
-set_target_properties(Butterfly_robot PROPERTIES
-    AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR}/src"
+# Линкуем модули Qt6 и OpenCV
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
+    Qt6::SerialPort
+    ${OpenCV_LIBS}
 )
-
-target_link_libraries(Butterfly_robot
-    PRIVATE
-        Qt::Core
-        Qt::Widgets
-)
-
-include(GNUInstallDirs)
-
-install(TARGETS Butterfly_robot
-    BUNDLE  DESTINATION .
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-)
-
-qt_generate_deploy_app_script(
-    TARGET Butterfly_robot
-    OUTPUT_SCRIPT deploy_script
-    NO_UNSUPPORTED_PLATFORM_ERROR
-)
-install(SCRIPT ${deploy_script})

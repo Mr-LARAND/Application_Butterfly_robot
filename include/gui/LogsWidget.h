@@ -5,7 +5,7 @@
 #include <QPushButton>
 #include <QSpinBox>
 #include <QFile>
-#include "communication/TelemetryData.h"
+#include "core/TelemetryData.h"
 
 class LogsWidget : public QWidget {
     Q_OBJECT
